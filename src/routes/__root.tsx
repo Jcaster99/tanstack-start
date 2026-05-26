@@ -1,4 +1,5 @@
 import type { I18n } from "@lingui/core";
+import { ColorSchemeScript, mantineHtmlProps } from "@mantine/core";
 import { TanStackDevtools } from "@tanstack/react-devtools";
 import type { QueryClient } from "@tanstack/react-query";
 import {
@@ -7,8 +8,9 @@ import {
 	Scripts,
 } from "@tanstack/react-router";
 import { TanStackRouterDevtoolsPanel } from "@tanstack/react-router-devtools";
+import { ThemeProvider } from "#/theme/ThemeProvider.tsx";
 import TanStackQueryDevtools from "../integrations/tanstack-query/devtools";
-import appCss from "../styles.css?url";
+import appCss from "../theme/styles.css?url";
 
 interface MyRouterContext {
 	queryClient: QueryClient;
@@ -55,14 +57,18 @@ export const Route = createRootRouteWithContext<MyRouterContext>()({
 });
 
 function RootDocument({ children }: { children: React.ReactNode }) {
-	const { i18n } = Route.useRouteContext();
+	const { i18n, defaultColorScheme } = Route.useRouteContext();
 	return (
-		<html lang={i18n.locale}>
+		<html lang={i18n.locale} {...mantineHtmlProps}>
 			<head>
 				<HeadContent />
+				<ColorSchemeScript defaultColorScheme={defaultColorScheme} />
 			</head>
 			<body>
-				{children}
+				<ThemeProvider defaultColorScheme={defaultColorScheme}>
+					{children}
+				</ThemeProvider>
+
 				<TanStackDevtools
 					config={{
 						position: "bottom-right",

@@ -5,5 +5,5 @@ export const Route = createFileRoute("/{-$locale}/about")({
 });
 
 function RouteComponent() {
-	return <div>Hello "/-$locale/about"!</div>;
+	return <div>About Page</div>;
 }

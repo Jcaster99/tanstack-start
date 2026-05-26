@@ -19,6 +19,8 @@
   "dependencies": {
     "@cloudflare/vite-plugin": "^1.26.0",
     "@lingui/react": "^6.1.0",
+    "@mantine/core": "^9.2.1",
+    "@mantine/hooks": "^9.2.1",
     "@tailwindcss/vite": "^4.1.18",
     "@tanstack/react-devtools": "latest",
     "@tanstack/react-query": "latest",
@@ -52,6 +54,9 @@
     "babel-plugin-react-compiler": "^1.0.0",
     "jsdom": "^28.1.0",
     "lefthook": "^2.1.8",
+    "postcss": "^8.5.15",
+    "postcss-preset-mantine": "^1.18.0",
+    "postcss-simple-vars": "^7.0.1",
     "typescript": "^6.0.2",
     "vite": "^8.0.0",
     "vitest": "^4.1.5",
