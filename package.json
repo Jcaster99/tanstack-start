@@ -13,7 +13,8 @@
     "format": "biome format",
     "lint": "biome lint",
     "check": "biome check",
-    "deploy": "npm run build && wrangler deploy"
+    "deploy": "npm run build && wrangler deploy",
+    "install": "lefthook install"
   },
   "dependencies": {
     "@cloudflare/vite-plugin": "^1.26.0",
